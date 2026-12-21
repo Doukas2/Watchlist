@@ -26,6 +26,9 @@ jobs:
         run: |
           echo 'window.APP_VERSION=${{ github.run_number }};window.APP_REPO="Doukas2/Watchlist";' > www/version.js
           echo 'window.TMDB_KEY="${{ secrets.TMDB_KEY }}";' > www/config.js
+      - name: Make sure the app config exists
+        run: |
+          [ -f capacitor.config.json ] || echo '{"appId":"com.watchlist.app","appName":"Watch-list","webDir":"www","backgroundColor":"#101220"}' > capacitor.config.json
       - run: npx cap add android
       - name: Android settings
         run: |
