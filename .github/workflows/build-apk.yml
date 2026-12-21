@@ -22,13 +22,21 @@ jobs:
           distribution: temurin
           java-version: 17
       - run: npm install
-      - name: Stamp the version
-        run: echo 'window.APP_VERSION=${{ github.run_number }};window.APP_REPO="Doukas2/Watchlist";' > www/version.js
+      - name: Stamp the version and TMDB key
+        run: |
+          echo 'window.APP_VERSION=${{ github.run_number }};window.APP_REPO="Doukas2/Watchlist";' > www/version.js
+          echo 'window.TMDB_KEY="${{ secrets.TMDB_KEY }}";' > www/config.js
       - run: npx cap add android
       - name: Android settings
         run: |
-          sed -i 's#</manifest>#    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />\n</manifest>#' android/app/src/main/AndroidManifest.xml
           sed -i 's/versionCode 1/versionCode ${{ github.run_number }}/; s/versionName "1.0"/versionName "0.1.${{ github.run_number }}"/' android/app/build.gradle
+      - name: Share target, permissions
+        run: |
+          mkdir -p android/app/src/main/java/com/watchlist/app
+          cp native/MainActivity.java native/ShareTargetPlugin.java android/app/src/main/java/com/watchlist/app/
+          python3 native/patch_manifest.py
+      - name: App icon and splash
+        run: cp -r icons/res/. android/app/src/main/res/
       - run: npx cap sync android
       - name: Use the fixed signing key
         run: |
@@ -38,7 +46,12 @@ jobs:
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          if ! ./gradlew assembleDebug; then
+            echo "::warning::Share-to-app failed to build. Building without it."
+            rm app/src/main/java/com/watchlist/app/ShareTargetPlugin.java
+            cp ../native/MainActivity.plain.java app/src/main/java/com/watchlist/app/MainActivity.java
+            ./gradlew assembleDebug
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: Watch-list-apk
