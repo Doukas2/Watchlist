@@ -134,6 +134,10 @@ h4{margin:16px 0 6px;font-size:12px;color:var(--mu);text-transform:uppercase;let
 .rvp{display:flex;align-items:center;gap:5px;padding:6px 11px;border-radius:99px;font-size:13px;font-weight:600;background:#312B64;border:1px solid #4b5391;color:#fff}.rvp.open{background:linear-gradient(135deg,#3b4380,#312B64)}
 .mnw{position:sticky;top:0;height:0;z-index:6;text-align:right}.mnb{position:relative;display:inline-flex;margin:-6px -4px 0 0;background:#1A1D31;color:#e09aa6;border:1px solid #ffffff1f}.dt{padding-right:36px}
 .toast.tu{display:flex;gap:12px;align-items:center}.toast.tu b{color:#4b5391;cursor:pointer}.srow b{font-weight:600;font-size:15px}.srow .mu{font-size:12.5px}
+html,body,.hero{overscroll-behavior:none}
+.tb,.stick{background:linear-gradient(rgba(16,18,32,.55),rgba(16,18,32,.12));backdrop-filter:blur(7px) saturate(1.9);-webkit-backdrop-filter:blur(7px) saturate(1.9);box-shadow:inset 0 -1px 0 rgba(255,255,255,.14)}
+.tb.ov{background:none;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+.tb.ov .sbar,.tb.ov .ib{background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.05) 45%,rgba(255,255,255,.12));backdrop-filter:blur(8px) saturate(2) brightness(1.08);-webkit-backdrop-filter:blur(8px) saturate(2) brightness(1.08);border:1px solid rgba(255,255,255,.25);box-shadow:inset 0 1px 1px rgba(255,255,255,.4),0 6px 18px rgba(0,0,0,.3)}
 </style></head><body>
 <div id="app"></div><div id="sheet"></div><div id="sheet2"></div><div id="ui"></div>
 <script>
@@ -298,7 +302,7 @@ function sugH(pool,q){q=q.toLowerCase().trim();if(!q)return"";var M=pool.filter(
 function sgGo(i){sgOn=false;var e=document.getElementById("sug");if(e)e.innerHTML="";open_(i)}
 function seeRes(){if(tab=="home")hsEnter();else{sgOn=false;R(1)}}
 document.addEventListener("click",function(e){var e2=document.getElementById("sug");if(e2&&e2.innerHTML&&!e.target.closest(".tb")){e2.innerHTML="";sgOn=false}});
-function hbar(){return'<div class="tb"><div class="sbar">'+IC("search",18)+'<input id="hq" placeholder="Search" value="'+ea(hq)+'" oninput="hsIn(this.value)" onkeydown="if(event.key==\'Enter\')hsEnter()"></div><button class="p sur" onclick="surprise()">'+IC("gift",16)+'Surprise</button><button class="ib" onclick="settings()">'+IC("gear",20)+'</button><div class="sug" id="sug"></div></div>'}
+function hbar(){return'<div class="tb"><div class="sbar">'+IC("search",18)+'<input id="hq" placeholder="Search" value="'+ea(hq)+'" oninput="hsIn(this.value)" onkeydown="if(event.key==\'Enter\')hsEnter()"></div><button class="ib" onclick="surprise()" aria-label="Surprise me">'+IC("gift",19)+'</button><button class="ib" onclick="settings()">'+IC("gear",20)+'</button><div class="sug" id="sug"></div></div>'}
 function hsIn(v){hq=v;var e=document.getElementById("sug");if(hres){if(!v.trim()){hres=false;R(1);return}document.getElementById("hres").innerHTML=resH(v);e.innerHTML=""}else e.innerHTML=sugH(D,v)}
 function hsEnter(){if(!hq.trim())return;hres=true;R(1)}
 function resH(q){var M=D.filter(function(m){return mt(m,q)});if(!M.length)M=D.filter(function(m){return mt(m,q,1)});function blk(t,a){return a.length?'<div class="divl">'+t+'</div><div class="grid '+(sel.size?"sel":"")+'">'+a.map(P).join("")+'</div>':''}
@@ -598,7 +602,7 @@ function list(){RCs=top50(WANT());var L=WANT().filter(function(m){return mt(m,q)
  if(lres)return bar+'</div><div id="lres">'+resPage(q,WANT().filter(function(m){return mt(m,q)}),"list")+'</div>';
  return bar+'<div class="chips"><button class="chip '+(F.length||YR?"":"on")+'" onclick="F=[];YR=null;R()">All</button>'+fx.map(function(x){return x[0]=="t:cyc"?'<button class="chip '+(ty?"on":"")+'" onclick="cycT()">'+x[1]+'</button>':'<button class="chip '+(F.indexOf(x[0])>=0?"on":"")+'" data-k="'+x[0]+'" onclick="ftog(this.dataset.k)">'+x[1]+'</button>'}).join("")+F.filter(function(k){return ks.indexOf(k)<0}).map(function(k){return'<button class="chip on" data-k="'+k+'" onclick="ftog(this.dataset.k)">'+flab(k)+' ✕</button>'}).join("")+(YR?'<button class="chip on" onclick="YR=null;R()">'+yLab()+' ✕</button>':'')+'</div></div>'+(L.length?'<div class="grid '+(sel.size?"sel":"")+'" data-cb="saveList" style="margin-top:6px">'+L.map(P).join("")+'</div>':'<div class="empty">Nothing here yet 🍿</div>')}
 
-function hbar(ov){return'<div class="tb'+(ov?" ov":"")+'"><div class="sbar">'+IC("search",18)+'<input id="hq" placeholder="Search" value="'+ea(hq)+'" oninput="hsIn(this.value)" onkeydown="if(event.key==\'Enter\')hsEnter()"></div><button class="p sur" onclick="surprise()">'+IC("gift",16)+'Surprise</button><button class="ib" onclick="settings()">'+IC("gear",20)+'</button><div class="sug" id="sug"></div></div>'}
+function hbar(ov){return'<div class="tb'+(ov?" ov":"")+'"><div class="sbar">'+IC("search",18)+'<input id="hq" placeholder="Search" value="'+ea(hq)+'" oninput="hsIn(this.value)" onkeydown="if(event.key==\'Enter\')hsEnter()"></div><button class="ib" onclick="surprise()" aria-label="Surprise me">'+IC("gift",19)+'</button><button class="ib" onclick="settings()">'+IC("gear",20)+'</button><div class="sug" id="sug"></div></div>'}
 function home(){if(hres)return hbar()+'<div id="hres">'+resPage(hq,hpool(),"home")+'</div>';var h=hbar(1);
  var hs=HERO.map(get).filter(function(m){return m&&m.s=="want"});
  h+='<div class="hero" onscroll="dt(this)">'+hs.map(function(m){return'<div class="hs" style="background:'+bgd(m.id)+'" onclick="open_('+m.id+')"><div class="tags">'+m.mo.slice(0,2).map(function(t){return'<span class="tag mood" data-t="'+t+'" onclick="event.stopPropagation();moodGo(this.dataset.t)">#'+t+'</span>'}).join("")+m.g.map(function(g){return'<span class="tag" data-g="'+g+'" onclick="event.stopPropagation();tagGo(this.dataset.g)">'+g+'</span>'}).join("")+'</div><h2>'+m.t+'</h2><p>'+m.y+' · '+(m.ty=="series"?"Series":"Movie")+' · '+m.c.join(", ")+'</p></div>'}).join("")+'</div><div class="dots" id="dots">'+hs.map(function(_,i){return'<i class="'+(i?"":"on")+'"></i>'}).join("")+'</div>';
@@ -892,7 +896,7 @@ function toastU(t,fn){var e=document.createElement("div");e.className="toast tu"
 /* keep horizontal scroll positions when the page re-renders */
 var _R=R;R=function(keep){var sel2=".chips,.car,.hero",sc=[].map.call(document.querySelectorAll(sel2),function(e){return e.scrollLeft});_R(keep);var els=document.querySelectorAll(sel2);if(els.length==sc.length)[].forEach.call(els,function(e,i){if(sc[i]){e.scrollLeft=sc[i];if(e.classList.contains("hero"))dt(e)}});if(tab=="home"&&hres&&hdisc=="*")ensureRes()};
 /* ---------- home bar + browse everything ---------- */
-function hbar(ov){return'<div class="tb'+(ov?" ov":"")+'"><div class="sbar">'+IC("search",18)+'<input id="hq" placeholder="Search" value="'+ea(hq)+'" oninput="hsIn(this.value)" onfocus="hsFocus()" onkeydown="if(event.key==\'Enter\')hsEnter()"></div><button class="p sur" onclick="surprise()">'+IC("gift",16)+'Surprise</button><button class="ib" onclick="settings()" aria-label="Edit home">'+IC("edit",19)+'</button><div class="sug" id="sug"></div></div>'}
+function hbar(ov){return'<div class="tb'+(ov?" ov":"")+'"><div class="sbar">'+IC("search",18)+'<input id="hq" placeholder="Search" value="'+ea(hq)+'" oninput="hsIn(this.value)" onfocus="hsFocus()" onkeydown="if(event.key==\'Enter\')hsEnter()"></div><button class="ib" onclick="surprise()" aria-label="Surprise me">'+IC("gift",19)+'</button><button class="ib" onclick="settings()" aria-label="Edit home">'+IC("edit",19)+'</button><div class="sug" id="sug"></div></div>'}
 function browseRow(){return'<div class="sgl" onclick="hsEnter()" style="border-top:0">Browse all movies &amp; shows →</div>'}
 function hsFocus(){var e=document.getElementById("sug");if(e&&!hq.trim()&&!hres)e.innerHTML=browseRow()}
 var _hsIn=hsIn;hsIn=function(v){_hsIn(v);if(!v.trim()&&!hres){var e=document.getElementById("sug");if(e)e.innerHTML=browseRow()}};
@@ -979,6 +983,42 @@ function setTab(){return'<div class="pad"><h2 style="margin:6px 0 4px">Settings<
  +'<h4>AI helper (optional)</h4>'+srow("Gemini key",gkey()?"AI search and Top 10 are on":"Add a free key to turn on AI search and Top 10","aiKeySheet()",gkey()?"on ›":"off ›")+(gkey()?srow("Find a movie by describing it","","aiAsk()")+srow("Top 10 from my watchlist","Picked only from titles you saved","aiTop()"):"")
  +'<h4>Advanced</h4>'+srow("TMDB key","Where movie data comes from","chgKey()",hasKey()?(window.TMDB_KEY?"built in ›":"saved ›"):"missing ›")+'<div class="dr srow" onclick="resetAll()"><span><b id="rst" style="color:#e09aa6">Erase all my data</b><div class="mu">Deletes every list on this phone</div></span></div>'
  +'<p class="mu" style="font-size:12px;line-height:1.5;margin-top:22px">This product uses the TMDB API but is not endorsed or certified by TMDB. Movie and series data, posters and photos come from TMDB.</p></div>'}
+
+/* ===== add by text/photo, pick between same names, posters, views, settings ===== */
+var PICK=[],NADD=[];
+function tabSt(){return tab=="seen"?"watched":tab=="nv"?"never":"want"}
+function add(){IMPST=tabSt();document.getElementById("sheet").innerHTML='<div class="sheet" onclick="if(event.target==this)closeS(1)"><div class="pane"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Add titles</h2><button class="ib" onclick="pickImages()" aria-label="Add from photos">'+IC("camera",20)+'</button></div><textarea id="tx" rows="6" placeholder="One title per line"></textarea><h4>Add them as</h4>'+stSeg()+'<button class="p" id="bab" style="width:100%;margin-top:8px" onclick="bulkAdd()">Find and add</button><p class="mu" id="bam"></p></div></div>'}
+stSeg=function(){return'<div class="seg" id="ast">'+[["want","To watch"],["watched","To rewatch"],["never","Never again"]].map(function(x){return'<button class="'+(IMPST==x[0]?"on":"")+'" onclick="impSt(\''+x[0]+'\')">'+x[1]+'</button>'}).join("")+'</div>'};
+function impSt(v){IMPST=v;NADD.forEach(function(i){applySt(get(i))});save();var e=document.getElementById("ast");if(e)e.outerHTML=stSeg()}
+function rd(r){return String(r.release_date||r.first_air_date||"").slice(0,4)}
+function find(q){return tget("/search/multi",{query:q,include_adult:"false"}).then(function(r){return(r.results||[]).filter(function(x){return x.media_type=="movie"||x.media_type=="tv"})})}
+function exact(c,t){var n=nrm(t);return c.filter(function(x){return nrm(x.title||x.name||"")==n||nrm(x.original_title||x.original_name||"")==n})}
+function match(line){var l=line.replace(/^\s*(\d{1,3}[.)]\s+|[-•*▪✓☐]\s*)/,"").trim(),p=l.match(/^(.*?)\s*[(\[](\d{4})[)\]]?\s*$/),t=p?p[1]:l,y=p?p[2]:"";
+ return find(t).then(function(c){var q=l.match(/^(.+?)[\s,–-]+((19|20)\d\d)$/);if(!y&&q&&!exact(c,t).length){t=q[1];y=q[2];return find(t).then(done)}return done(c);
+  function done(c){var e=exact(c,t),f=y?(e.length?e:c).filter(function(x){return rd(x)==y}):e;return{q:line,sure:f.length==1?f[0]:null,opts:(f.length?f:e.length?e:c).slice(0,6)}}})}
+function take(r){var m=mk(r);if(m.s!="none")return 0;applySt(m);NADD.push(m.id);return 1}
+function resolve(items){PICK=[];NADD=[];var dup=0,nf=[],n=0;return runPool(items,4,function(it){return match(it.q).then(function(x){if(!x.opts.length)nf.push(it.q);else if(x.sure&&!it.unsure){if(!take(x.sure))dup++}else PICK.push(x)}).catch(function(){nf.push(it.q)}).then(function(){var e=document.getElementById("bam")||document.getElementById("ipm");if(e)e.textContent="Looked up "+(++n)+" of "+items.length+"…"})}).then(function(){save();R();pickUI(dup,nf);fixPosters()})}
+function pickUI(dup,nf){var h='<div class="sheet"><div class="pane"><h2 style="margin:0">Added '+NADD.length+'</h2><p class="mu">'+NADD.map(function(i){var m=get(i);return esc(m.t)+" ("+m.y+")"}).join(", ")+(dup?"<br>"+dup+" already saved":"")+(nf.length?"<br>Not found: "+esc(nf.join(", ")):"")+'</p><h4>Add them as</h4>'+stSeg();
+ PICK.forEach(function(p,k){h+='<div id="pk'+k+'"><h4>Which “'+esc(p.q)+'”?</h4>'+p.opts.map(function(r,j){return'<div class="dr" onclick="choose('+k+','+j+')"><div style="width:46px;height:68px;border-radius:8px;flex:none;background:'+(r.poster_path?"url('"+IMG+"w185"+r.poster_path+"') center/cover":"#333")+'"></div><span style="flex:1"><b>'+esc(r.title||r.name)+'</b><div class="mu">'+rd(r)+(r.media_type=="tv"?" · TV":" · Movie")+'</div></span></div>'}).join("")+'<button onclick="document.getElementById(\'pk'+k+'\').remove()">None of these</button></div>'});
+ document.getElementById("sheet").innerHTML=h+'<button class="p" style="width:100%;margin-top:14px" onclick="closeS(1)">Done</button></div></div>'}
+function choose(k,j){var ok=take(PICK[k].opts[j]);save();R();toast(ok?"Added":"Already saved");document.getElementById("pk"+k).remove();fixPosters()}
+function bulkAdd(){var ls=document.getElementById("tx").value.split(/[\n;]+/).map(function(l){return l.trim()}).filter(Boolean);if(!ls.length)return;document.getElementById("bab").disabled=true;resolve(ls.map(function(l){return{q:l}}))}
+var _imp=importImages;importImages=function(u){var s=IMPST;_imp(u);IMPST=s};
+impFinish=function(all,run){if(run&&run.cancel)return;var it=[],seen={};all.forEach(function(im){im.found.forEach(function(f){var t=f.r.title||f.r.name;if(!seen[nrm(t)]){seen[nrm(t)]=1;it.push({q:t,unsure:f.lv!=2})}})});if(!it.length){impUI("No titles found in the photos.",1);return}resolve(it)};
+
+/* theatrical-style posters: the top-voted English poster, which carries the title art */
+var PBUSY=false;
+function fixPosters(){if(PBUSY||!hasKey())return;var l=D.filter(function(m){return m.tid&&m.s!="none"&&!m.pv});if(!l.length)return;PBUSY=true;var ok=0;runPool(l.slice(0,40),3,function(m){return tget("/"+(m.ty=="series"?"tv":"movie")+"/"+m.tid+"/images",{include_image_language:"en"}).then(function(r){if(!r||!r.posters)return;var p=r.posters.slice().sort(function(a,b){return b.vote_average*Math.log(2+b.vote_count)-a.vote_average*Math.log(2+a.vote_count)})[0];if(p)m.pp=p.file_path;m.pv=1;ok++}).catch(function(){})}).then(function(){PBUSY=false;if(ok){save();R(true);setTimeout(fixPosters,1500)}})}
+
+function lview(v){S.lv=v;save();R()}
+var _R2=R;R=function(keep){_R2(keep);var a=document.getElementById("app");if(tab=="list"&&S.lv=="car")[].forEach.call(a.querySelectorAll(".grid"),function(g){g.classList.replace("grid","car")});
+ if(tab!="list"&&tab!="seen"&&tab!="nv")return;var h=a.querySelector(".stick>.row,.stick>.tb,.tb");if(!h){a.insertAdjacentHTML("afterbegin",'<div class="tb"><b style="font-size:21px;flex:1">Never again</b></div>');h=a.firstChild}
+ h.insertAdjacentHTML("beforeend",(tab=="list"?'<div class="vt">'+["grid","car"].map(function(v){return'<button class="'+((S.lv||"grid")==v?"on":"")+'" onclick="lview(\''+v+'\')" aria-label="'+v+' view">'+IC(v=="grid"?"grid":"list",16)+'</button>'}).join("")+'</div>':'')+'<button class="ib p" onclick="add()" aria-label="Add titles">'+IC("plus",20)+'</button>')};
+
+gkey=function(){return""};localStorage.removeItem("geminiKey");
+setTab=function(){return'<div class="pad"><h2 style="margin:6px 0 4px">Settings</h2><p class="mu">Watch-list '+(typeof APP_VERSION!="undefined"?"v"+APP_VERSION:"")+'</p><h4>Backup</h4>'+srow("Export a backup","Save your lists to a file","exportData()")+srow("Restore a backup","Bring your lists back","importData()")+'<h4>Personalize</h4>'+srow("Home screen","Choose and reorder rows","settings()")+srow("Watchlist categories","Choose which filters show","cpick()")
+ +'<details style="margin-top:28px"><summary class="mu" style="padding:12px 0">Advanced</summary>'+srow("TMDB key","Movie data source","chgKey()")+'<div style="height:50vh"></div><div class="dr srow" onclick="resetAll()"><span><b id="rst" style="color:#e09aa6">Erase all my data</b><div class="mu">Deletes every list on this phone</div></span></div></details><p class="mu" style="font-size:12px;margin-top:22px">This product uses the TMDB API but is not endorsed or certified by TMDB.</p></div>'};
+setTimeout(fixPosters,2500);
 
 boot();
 
