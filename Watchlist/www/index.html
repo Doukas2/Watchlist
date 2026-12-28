@@ -140,6 +140,11 @@ html,body,.hero{overscroll-behavior:none}
 .tb.ov .sbar,.tb.ov .ib{background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.05) 45%,rgba(255,255,255,.12));backdrop-filter:blur(8px) saturate(2) brightness(1.08);-webkit-backdrop-filter:blur(8px) saturate(2) brightness(1.08);border:1px solid rgba(255,255,255,.25);box-shadow:inset 0 1px 1px rgba(255,255,255,.4),0 6px 18px rgba(0,0,0,.3)}
 .pane input[type=password],.pad input#fu{width:100%;box-sizing:border-box}.pane .car .pc{flex:0 0 90px;height:135px}.av{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;color:#fff;font-weight:700;flex:none}
 .pane form input{width:100%;box-sizing:border-box}
+.tb:not(.ov),.stick{background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.03) 55%,rgba(255,255,255,.08));backdrop-filter:blur(10px) saturate(2.2) brightness(1.1);-webkit-backdrop-filter:blur(10px) saturate(2.2) brightness(1.1);border-radius:0 0 26px 26px;box-shadow:inset 0 -1px 1px rgba(255,255,255,.45),inset 0 -10px 18px rgba(255,255,255,.05),0 8px 24px rgba(0,0,0,.35)}
+.tb.ov .sbar,.tb.ov .ib,.tb .sbar input{background:linear-gradient(160deg,rgba(255,255,255,.2),rgba(255,255,255,.03) 45%,rgba(255,255,255,.1));box-shadow:inset 1px 1px 1px rgba(255,255,255,.55),inset -1px -1px 1px rgba(255,255,255,.25),0 6px 20px rgba(0,0,0,.35);border:0}
+.tb.ov .sbar,.tb.ov .ib{border-radius:99px;backdrop-filter:url(#lg) blur(2px) saturate(1.9) brightness(1.08);-webkit-backdrop-filter:url(#lg) blur(2px) saturate(1.9) brightness(1.08)}
+.tb.ov .sbar input{background:none;box-shadow:none}
+.tb .sbar input::placeholder{color:#fff;opacity:.9}.tb .sbar,.tb .ib{text-shadow:0 1px 4px rgba(0,0,0,.7)}
 </style></head><body>
 <div id="app"></div><div id="sheet"></div><div id="sheet2"></div><div id="ui"></div>
 <script>
@@ -1019,8 +1024,12 @@ var _R2=R;R=function(keep){_R2(keep);var a=document.getElementById("app");if(tab
 
 gkey=function(){return""};localStorage.removeItem("geminiKey");
 setTab=function(){return'<div class="pad"><h2 style="margin:6px 0 4px">Settings</h2><p class="mu">Watch-list '+(typeof APP_VERSION!="undefined"?"v"+APP_VERSION:"")+'</p><h4>Backup</h4>'+srow("Export a backup","Save your lists to a file","exportData()")+srow("Restore a backup","Bring your lists back","importData()")+'<h4>Personalize</h4>'+srow("Watchlist categories","Choose which filters show","cpick()")
- +'<details style="margin-top:28px"><summary class="mu" style="padding:12px 0">Advanced</summary>'+srow("TMDB key","Movie data source","chgKey()")+'<div style="height:50vh"></div><div class="dr srow" onclick="resetAll()"><span><b id="rst" style="color:#e09aa6">Erase all my data</b><div class="mu">Deletes every list on this phone</div></span></div></details><p class="mu" style="font-size:12px;margin-top:22px">This product uses the TMDB API but is not endorsed or certified by TMDB.</p></div>'};
+ +'<details style="margin-top:28px"><summary class="mu" style="padding:12px 0">Advanced</summary>'+srow("Check for updates","Look for a new version now","manualUpdate()")+srow("TMDB key","Movie data source","chgKey()")+'<div style="height:50vh"></div><div class="dr srow" onclick="resetAll()"><span><b id="rst" style="color:#e09aa6">Erase all my data</b><div class="mu">Deletes every list on this phone</div></span></div></details><p class="mu" style="font-size:12px;margin-top:22px">This product uses the TMDB API but is not endorsed or certified by TMDB.</p></div>'};
 setTimeout(fixPosters,2500);
+function manualUpdate(){if(window.checkUpdate)checkUpdate();else toast("Works in the installed app")}
+/* liquid glass: bend what is behind the edges of the search bar and buttons */
+(function(){var m="<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' preserveAspectRatio='none'><linearGradient id='x'><stop offset='0' stop-color='#f00'/><stop offset='.2' stop-color='#800000'/><stop offset='.8' stop-color='#800000'/><stop offset='1' stop-color='#000'/></linearGradient><linearGradient id='y' x2='0' y2='1'><stop offset='0' stop-color='#0f0'/><stop offset='.35' stop-color='#008000'/><stop offset='.65' stop-color='#008000'/><stop offset='1' stop-color='#000'/></linearGradient><rect width='100' height='100' fill='#000'/><rect width='100' height='100' fill='url(#x)'/><rect width='100' height='100' fill='url(#y)' style='mix-blend-mode:screen'/></svg>";
+document.body.insertAdjacentHTML("beforeend",'<svg width="0" height="0" style="position:absolute"><filter id="lg" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB" primitiveUnits="objectBoundingBox"><feImage x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="m" href="data:image/svg+xml,'+encodeURIComponent(m)+'"/><feDisplacementMap in="SourceGraphic" in2="m" scale=".12" xChannelSelector="R" yChannelSelector="G"/></filter></svg>')})();
 
 /* ===== accounts and friends (Supabase) ===== */
 var SB="https://sdblhzsjdktnrbvfqrsg.supabase.co",SK="sb_publishable_rUAmq6x1xobnK-99YWUGvA_LUJfO5Gy";

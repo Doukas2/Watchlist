@@ -55,6 +55,13 @@ function go(){
       }else st("Something went wrong. Check your connection and try again.",true);
     });
 }
+window.checkUpdate=function(){
+  toast("Checking…");
+  fetch("https://api.github.com/repos/"+REPO+"/releases/latest",{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+    var n=parseInt(String(j.tag_name).replace(/\D/g,""),10),a=(j.assets||[]).filter(function(x){return/\.apk$/i.test(x.name)})[0];
+    if(n>cur&&a){latest={n:n,url:a.browser_download_url};if(!box)show()}else toast("You’re up to date (v"+cur+")");
+  }).catch(function(){toast("Couldn’t check. Try again later.")});
+};
 window.addEventListener("online",function(){if(!latest&&Date.now()-lastCheck>5000)check()});
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&!latest&&Date.now()-lastCheck>300000)check()});
 check();
