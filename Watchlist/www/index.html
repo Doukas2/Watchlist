@@ -155,6 +155,12 @@ html,body,.hero{overscroll-behavior:none}
 #miss{position:fixed;left:0;right:0;top:0;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:flex-end}#miss>div{width:100%;margin:0 12px;padding:14px;border-radius:22px;background:#1b1d32;border:1px solid #363a5c;max-height:45vh;overflow:auto}.mw{display:flex;flex-wrap:wrap;gap:6px}
 .frow{display:flex;gap:14px;overflow-x:auto;padding:6px 0 12px}.frow>div,.rail>div{text-align:center;flex:none;width:62px}.frow small,.rail small{display:block;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #chat{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.5);display:flex;align-items:flex-end}.cbox{position:relative;width:100%;height:78%;box-sizing:border-box;background:#14162a;border-radius:26px 26px 0 0;padding:14px;display:flex;flex-direction:column;gap:10px}.msgs{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px}.msgs>div{align-self:flex-start;max-width:75%;padding:9px 13px;border-radius:18px;background:#262945;overflow-wrap:anywhere}.msgs>div.mine{align-self:flex-end;background:#3b3f86}.cbox input{width:100%;padding:12px}.rail{position:absolute;left:8px;top:64px;bottom:76px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;background:rgba(20,22,42,.96);border-radius:22px;padding:8px;z-index:2}
+.nav{background:rgba(47,42,96,.6)!important}.nav button.on{background:rgba(125,115,220,.3)!important}
+.tb.ov,.stick{background:linear-gradient(180deg,rgba(80,72,156,.45),rgba(47,42,96,.42))!important}
+.bh{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.bh>div{flex:0 0 100%;height:380px;scroll-snap-align:start;background-size:cover;background-position:center;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;box-sizing:border-box}.bh b{font-size:26px}
+.car .more{flex:0 0 90px;border-radius:14px;font-size:34px}
+.tg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}.tg small{width:100%;opacity:.6}.tag.gray{background:#34364a!important;color:#c3c5d4!important}.tag.mine{background:#4b3f9e!important;color:#fff!important}
+.yr{display:flex;align-items:center;gap:12px;margin:26px 24px 14px;color:#8c8fa8;font-size:13px}.yr:before,.yr:after{content:"";flex:1;height:1px;background:#3a3d55}
 </style></head><body>
 <div id="app"></div><div id="sheet"></div><div id="sheet2"></div><div id="ui"></div>
 <script>
@@ -1209,6 +1215,59 @@ function sendMsg(){var i=document.getElementById("ct"),t=i.value.trim();if(!t)re
 var _lo=logout;logout=function(){closeChat();FSUG=[];_lo()};
 var _sw=switchTo;switchTo=function(id){closeChat();FSUG=[];_sw(id)};
 if(me())setTimeout(loadFr,1500);
+
+/* ===== browse page, genre grid, your genres, movie view, back button ===== */
+function free(m){return m&&m.s=="none"}
+/* your genres replace the original ones everywhere; the original is kept in og */
+function fixG(){D.forEach(function(m){var u=(m.cg||[]).map(function(c){return c.n});if(u.length){if(String(m.g)!=String(u)){m.og=(m.g||[]).slice();m.g=u}}else if(m.og){m.g=m.og;delete m.og}})}
+var _sv3=save;save=function(){fixG();_sv3()};fixG();
+var BR=null,GB=null,BRL=false;
+var BASE={with_original_language:"en",include_adult:"false"};
+function ago(d){return new Date(Date.now()-d*864e5).toISOString().slice(0,10)}
+function disc(p){return tget("/discover/movie",Object.assign({},BASE,p)).then(function(r){return(r.results||[]).filter(function(x){return x.poster_path}).map(function(x){return mk(x,"movie").id})})}
+function myG(){var l=gRank().filter(function(g){return GENIDS.movie[g]});["Horror","Thriller","Mystery","Comedy","Drama"].forEach(function(g){if(l.length<5&&l.indexOf(g)<0)l.push(g)});return l.slice(0,6)}
+function loadBrowse(){if(BRL||!hasKey())return;BRL=true;var b={rows:{}};
+ var ps=[tget("/trending/all/week").then(function(r){b.hero=(r.results||[]).filter(function(x){return(x.media_type=="movie"||x.media_type=="tv")&&x.backdrop_path&&x.original_language=="en"}).sort(function(a,c){return c.vote_average-a.vote_average}).map(function(x){return mk(x).id})}),
+  disc({sort_by:"popularity.desc","primary_release_date.gte":ago(150),"primary_release_date.lte":ago(0),"vote_count.gte":50}).then(function(l){b.latest=l})];
+ myG().forEach(function(g){ps.push(disc({with_genres:GENIDS.movie[g],sort_by:"popularity.desc","vote_count.gte":100}).then(function(l){b.rows[g]=l}))});
+ Promise.all(ps).then(function(){BR=b;BRL=false;if(hres)R(true)}).catch(function(){BRL=false;toast("Couldn’t load. Check your connection.")})}
+function items(l){return(l||[]).map(get).filter(free)}
+function browseHTML(){if(!BR){loadBrowse();return'<div class="pad"><p class="mu">Loading…</p></div>'}
+ var h='<div class="bh">'+items(BR.hero).slice(0,8).map(function(m){return'<div onclick="open_('+m.id+')" style="background-image:linear-gradient(transparent 50%,rgba(0,0,0,.85)),url(\''+IMG+'w780'+m.bp+'\')"><b>'+esc(m.t)+'</b><span>'+m.y+'</span></div>'}).join("")+'</div><div class="pad"><h4>Latest popular movies</h4><div class="grid">'+items(BR.latest).slice(0,12).map(P).join("")+'</div>';
+ myG().forEach(function(g){var l=items(BR.rows[g]);if(l.length)h+='<h4>'+esc(g)+'</h4><div class="car">'+l.map(P).join("")+'<button class="more" onclick="gBrowse(\''+g+'\')">+</button></div>'});return h+'</div>'}
+function gBrowse(g){GB={g:g,page:0,ids:[],busy:false,end:false};F=["g:"+g];R();scrollTo(0,0);gMore()}
+function gMore(){var q=GB;if(!q||q.busy)return;q.busy=true;disc({with_genres:GENIDS.movie[q.g],sort_by:"primary_release_date.desc","primary_release_date.lte":ago(0),"vote_count.gte":20,page:q.page+1}).then(function(l){q.page++;q.end=!l.length;q.ids=q.ids.concat(l);q.busy=false;if(GB==q)R(true)}).catch(function(){q.busy=false;toast("Couldn’t load more")})}
+function gClose(){GB=null;F=[];R();scrollTo(0,0)}
+var _rh=resHome;resHome=function(){if(hdisc=="*"&&!hcustom){if(GB&&F.length==1&&F[0]=="g:"+GB.g)return'<div class="pad"><button class="chip on" onclick="gClose()">'+esc(GB.g)+' ✕</button><p class="mu">Newest first</p><div class="grid">'+items(GB.ids).map(P).join("")+'</div>'+(GB.end?"":'<button style="width:100%;margin-top:12px" onclick="gMore()">'+(GB.busy?"Loading…":"Load more")+'</button>')+'</div>';if(!F.length&&!YR){GB=null;return browseHTML()}}return _rh()};
+browseRow=function(){return""};
+/* genre chips on a list: one flat grid with titles that have ALL of them */
+var _R5=R;R=function(keep){_R5(keep);var st=st3(),gs=F.filter(function(k){return k.slice(0,2)=="g:"}).map(function(k){return k.slice(2)});if(!st||!gs.length)return;
+ var a=document.getElementById("app"),stick=a.querySelector(".stick");if(!stick)return;var tf=F.indexOf("t:TV")>=0?"series":F.indexOf("t:Movie")>=0?"movie":"";
+ var l=D.filter(function(m){return m.s==st&&(!tf||m.ty==tf)&&gs.every(function(g){return m.g.indexOf(g)>=0})&&F.every(function(k){var v=k.slice(2);return k.slice(0,2)=="m:"?m.mo.indexOf(v)>=0:k.slice(0,2)=="a:"?m.c.indexOf(v)>=0:true})});
+ if(F.indexOf("r:50")>=0)l.sort(function(x,y){return y.y-x.y});
+ while(stick.nextSibling)stick.nextSibling.remove();stick.insertAdjacentHTML("afterend",'<div class="pad">'+(l.length?'<div class="grid">'+l.map(P).join("")+'</div>':'<div class="empty">Nothing has all of these genres.</div>')+'</div>')};
+/* movie view */
+function tags(t,l,c){return l&&l.length?'<div class="tg"><small>'+t+'</small>'+l.map(function(x){return'<span class="tag '+c+'">'+esc(x)+'</span>'}).join("")+'</div>':""}
+function rs(i,k,v){var m=get(i);if(k=="s")m.s=v;else if(k=="rec")m.rec=m.rec==v?"":v;else if(k=="r"){var n=parseFloat(String(v).replace(",","."));m.r=isNaN(n)?0:Math.max(0,Math.min(10,n))}else m[k]=v;save();if(k=="s"||k=="rec")open_(i)}
+function reviewHTML(m){var i=m.id;m.q=m.q||{};m.cg=m.cg||[];
+ function seg(k,o){return'<div class="seg">'+o.map(function(x){return'<button class="'+(m[k]==x[0]?"on":"")+'" onclick="rs('+i+',\''+k+'\',\''+x[0]+'\')">'+x[1]+'</button>'}).join("")+'</div>'}
+ function ta(t,k){return'<h4>'+t+'</h4><textarea rows="3" onchange="rs('+i+',\''+k+'\',this.value)">'+esc(m[k]||"")+'</textarea>'}
+ return'<div class="yr"><span>Your review</span></div>'+seg("s",[["watched","Would rewatch"],["never","Never again"]])+'<h4>Your genres</h4><div class="tags" id="cgc">'+cgC(m)+'</div><div id="gsw">'+gsH(m)+'</div><h4>Moods</h4><div class="mt" id="me">'+mEd(m)+'</div><input placeholder="Type a mood, then a comma" style="width:100%" oninput="mIn('+i+',this)" onchange="mIn('+i+',this,1)"><h4>Overall score (out of 10)</h4><input inputmode="decimal" placeholder="–" value="'+(m.r||"")+'" onchange="rs('+i+',\'r\',this.value)"><h4>Rate it</h4>'+QS.map(function(q){return'<div class="row" style="justify-content:space-between;margin:6px 0"><span>'+q[1]+'</span>'+stH(i,q[0],m.q[q[0]]||0)+'</div>'}).join("")+ta("Your thoughts","th")+ta("How could the plot be improved?","pl")+ta("Would you recast anyone?","rcs")+ta("Unpopular opinion","up")+'<h4>Would you recommend it?</h4>'+seg("rec",[["yes","Yes"],["maybe","Maybe"],["no","No"]])}
+var _op=open_;open_=function(i){_op(i);var m=get(i),p=document.querySelector("#sheet .pane");if(!m||!p)return;var st=p.scrollTop,t=p.querySelector(".top3 .tags"),ht=p.querySelector(".top3 .ht");if(ht)ht.remove();
+ if(t)t.remove();p.querySelector(".top3").insertAdjacentHTML("afterend",tags("Genres",m.og||m.g,"gray")+tags("Your genres",(m.cg||[]).map(function(c){return c.n}),"mine")+tags("Your moods",m.mo,"mine mood"));
+ if(m.s=="watched"||m.s=="never"){p.lastElementChild.insertAdjacentHTML("beforebegin",reviewHTML(m));p.scrollTop=st}};
+/* phone back button: returns true while there is something to go back from */
+function appBack(){var q=document.getElementById("qp"),s2=document.getElementById("sheet2"),sh=document.getElementById("sheet");
+ if(CH){if(RAIL){RAIL=false;drawChat()}else closeChat();return true}
+ if(document.getElementById("miss")){missSet(0);return true}
+ if(q&&q.innerHTML){q.innerHTML="";return true}
+ if(s2&&s2.innerHTML){s2.innerHTML="";s2full=false;R(true);return true}
+ if(sh.innerHTML){depth=0;closeS(1);return true}
+ if(hres){hres=false;hq="";hdisc="";GB=null;F=[];YR=null;tab="home";R();scrollTo(0,0);return true}
+ if(typeof sel!="undefined"&&sel.size){sel.clear();R();return true}
+ if(tab!="home"){var dirty=SQ||FQ||F.some(function(k){return!(tab=="list"&&k=="t:Movie")});if(dirty){SQ="";FQ="";F=tab=="list"?["t:Movie"]:[];YR=null;R()}else go("home");return true}
+ if(F.length||hq){F=[];hq="";R();return true}
+ return false}
 
 boot();
 
